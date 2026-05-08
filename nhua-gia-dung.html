@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlastiHome – Đồ Nhựa Gia Dụng Cao Cấp</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #1A5C3A;
+    --primary-light: #2E8A56;
+    --primary-pale: #E8F5EE;
+    --accent: #F4A623;
+    --accent-light: #FFF3D6;
+    --dark: #1C1C1C;
+    --mid: #555;
+    --muted: #888;
+    --border: #E0E0E0;
+    --bg: #F9F7F4;
+    --white: #FFFFFF;
+    --red: #E53935;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ===== TOP BAR ===== */
+  .topbar {
+    background: var(--primary);
+    color: #fff;
+    font-size: 12.5px;
+    text-align: center;
+    padding: 7px 16px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    background: var(--white);
+    border-bottom: 1.5px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    gap: 20px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .logo-icon svg { width: 22px; height: 22px; fill: #fff; }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+  }
+
+  .logo-sub {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .nav-search {
+    flex: 1;
+    max-width: 420px;
+    display: flex;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .nav-search:focus-within { border-color: var(--primary); }
+
+  .nav-search input {
+    border: none;
+    outline: none;
+    padding: 10px 14px;
+    font-size: 14px;
+    flex: 1;
+    font-family: inherit;
+    background: #fff;
+    color: var(--dark);
+  }
+
+  .nav-search button {
+    background: var(--primary);
+    border: none;
+    padding: 0 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .nav-search button:hover { background: var(--primary-light); }
+  .nav-search button svg { fill: #fff; width: 18px; height: 18px; display: block; }
+
+  .nav-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--mid);
+    font-size: 11px;
+    font-weight: 500;
+    transition: background 0.15s, color 0.15s;
+    border: none;
+    background: none;
+    position: relative;
+  }
+
+  .nav-btn:hover { background: var(--primary-pale); color: var(--primary); }
+  .nav-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+  .badge {
+    position: absolute;
+    top: 2px; right: 6px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 99px;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 5px;
+    min-width: 16px;
+    text-align: center;
+  }
+
+  /* ===== CATEGORY NAV ===== */
+  .cat-nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cat-nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    padding: 0 24px;
+    scrollbar-width: none;
+  }
+
+  .cat-nav-inner::-webkit-scrollbar { display: none; }
+
+  .cat-link {
+    white-space: nowrap;
+    padding: 11px 16px;
+    font-size: 13.5px;
+    color: var(--mid);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 2.5px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  .cat-link:hover, .cat-link.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, #1A5C3A 0%, #2E8A56 60%, #3CA96B 100%);
+    padding: 70px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 99px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 54px);
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 18px;
+  }
+
+  .hero p {
+    color: rgba(255,255,255,0.82);
+    font-size: 16px;
+    max-width: 500px;
+    margin: 0 auto 32px;
+  }
+
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.15s, background 0.15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: #e09918; transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.6);
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s, border-color 0.15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { background: rgba(255,255,255,0.12); border-color: #fff; }
+
+  /* ===== STATS ===== */
+  .stats {
+    background: var(--primary);
+    padding: 22px 24px;
+  }
+
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    text-align: center;
+  }
+
+  .stat-item { color: #fff; }
+  .stat-number { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+
+  /* ===== SECTION ===== */
+  .section { padding: 60px 24px; }
+  .section-alt { background: var(--white); }
+
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--dark);
+  }
+
+  .section-title span { color: var(--primary); }
+
+  .see-all {
+    color: var(--primary);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: gap 0.15s;
+  }
+
+  .see-all:hover { gap: 8px; }
+
+  /* ===== CATEGORY CARDS ===== */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+  }
+
+  .cat-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .cat-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(26,92,58,0.12);
+  }
+
+  .cat-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--primary-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    font-size: 30px;
+  }
+
+  .cat-card h3 { font-size: 13px; font-weight: 600; color: var(--dark); }
+  .cat-card p { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+  /* ===== PRODUCT GRID ===== */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px;
+  }
+
+  .product-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 10px; left: 10px;
+    background: var(--red);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    z-index: 2;
+  }
+
+  .product-badge.new { background: var(--primary); }
+  .product-badge.hot { background: var(--accent); }
+
+  .product-img {
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 70px;
+    background: var(--bg);
+    position: relative;
+  }
+
+  .product-wishlist {
+    position: absolute;
+    top: 10px; right: 10px;
+    width: 32px; height: 32px;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.15s;
+    z-index: 2;
+  }
+
+  .product-wishlist:hover { background: #fff0f0; }
+
+  .product-info { padding: 14px 16px 16px; }
+
+  .product-brand { font-size: 11px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+
+  .product-name { font-size: 14px; font-weight: 600; color: var(--dark); margin-bottom: 6px; line-height: 1.4; }
+
+  .product-rating {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+
+  .stars { color: var(--accent); font-size: 12px; }
+  .rating-count { font-size: 11.5px; color: var(--muted); }
+
+  .product-price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .price-now { font-size: 18px; font-weight: 700; color: var(--primary); }
+  .price-old { font-size: 13px; color: var(--muted); text-decoration: line-through; }
+
+  .btn-add {
+    width: 100%;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-add:hover { background: var(--primary-light); }
+  .btn-add svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+  /* ===== BANNER ===== */
+  .promo-banner {
+    background: linear-gradient(120deg, var(--accent) 0%, #f7b733 100%);
+    border-radius: 16px;
+    padding: 36px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .promo-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .promo-text p { color: rgba(255,255,255,0.85); font-size: 15px; }
+
+  .promo-code {
+    background: rgba(255,255,255,0.25);
+    border: 2px dashed rgba(255,255,255,0.6);
+    border-radius: 10px;
+    padding: 10px 20px;
+    text-align: center;
+  }
+
+  .promo-code .code { font-size: 24px; font-weight: 700; color: #fff; letter-spacing: 3px; font-family: monospace; }
+  .promo-code p { font-size: 12px; color: rgba(255,255,255,0.8); margin-top: 4px; }
+
+  /* ===== WHY US ===== */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  .why-item {
+    text-align: center;
+    padding: 28px 20px;
+  }
+
+  .why-icon {
+    width: 60px; height: 60px;
+    background: var(--primary-pale);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    font-size: 26px;
+  }
+
+  .why-item h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .why-item p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  /* ===== TESTIMONIALS ===== */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .review-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+
+  .review-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+
+  .reviewer-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .reviewer-name { font-weight: 600; font-size: 14px; }
+  .reviewer-loc { font-size: 12px; color: var(--muted); }
+
+  .review-stars { color: var(--accent); font-size: 14px; margin-bottom: 8px; }
+  .review-text { font-size: 13.5px; color: var(--mid); line-height: 1.6; }
+
+  /* ===== NEWSLETTER ===== */
+  .newsletter {
+    background: var(--primary);
+    padding: 60px 24px;
+    text-align: center;
+  }
+
+  .newsletter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .newsletter p { color: rgba(255,255,255,0.75); margin-bottom: 28px; }
+
+  .newsletter-form {
+    display: flex;
+    max-width: 440px;
+    margin: 0 auto;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .newsletter-form input {
+    flex: 1;
+    min-width: 200px;
+    padding: 13px 16px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .newsletter-form button {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: background 0.15s;
+  }
+
+  .newsletter-form button:hover { background: #e09918; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #111;
+    color: rgba(255,255,255,0.7);
+    padding: 56px 24px 24px;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  .footer-brand .logo-text { color: #fff; font-family: 'Playfair Display', serif; font-size: 20px; }
+  .footer-brand p { font-size: 13px; line-height: 1.7; margin-top: 12px; color: rgba(255,255,255,0.5); }
+
+  .footer-col h4 { color: #fff; font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 8px; }
+  .footer-col ul li a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 13px; transition: color 0.15s; }
+  .footer-col ul li a:hover { color: var(--accent); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-bottom p { font-size: 12.5px; color: rgba(255,255,255,0.4); }
+
+  .payment-icons { display: flex; gap: 8px; align-items: center; }
+
+  .payment-icon {
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 600;
+  }
+
+  /* ===== CART TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--primary);
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    z-index: 999;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: transform 0.3s, opacity 0.3s;
+    max-width: 300px;
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  @media (max-width: 768px) {
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-inner { padding: 12px 16px; }
+    .hero { padding: 48px 16px; }
+    .section { padding: 44px 16px; }
+    .promo-banner { padding: 24px 20px; }
+  }
+
+  @media (max-width: 480px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .nav-btn span { display: none; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">🚚 Miễn phí vận chuyển cho đơn hàng từ 300.000₫ &nbsp;|&nbsp; 🎁 Giảm 15% cho lần mua đầu tiên với mã <strong>PLASTIHOME15</strong></div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6zm2 4h14v10H5V10zm2 2v6h10v-6H7zm2 1h6v1H9v-1zm0 2h6v1H9v-1z"/></svg>
+      </div>
+      <div>
+        <div class="logo-text">PlastiHome</div>
+        <div class="logo-sub">Đồ nhựa gia dụng</div>
+      </div>
+    </a>
+
+    <div class="nav-search">
+      <input type="text" placeholder="Tìm kiếm sản phẩm... (hộp, rổ, xô, thau...)">
+      <button>
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+    </div>
+
+    <div class="nav-actions">
+      <a href="#" class="nav-btn">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Tài khoản</span>
+      </a>
+      <a href="#" class="nav-btn">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span>Yêu thích</span>
+      </a>
+      <a href="#" class="nav-btn" style="position:relative">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span>Giỏ hàng</span>
+        <span class="badge" id="cart-count">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- CATEGORY NAV -->
+<div class="cat-nav">
+  <div class="cat-nav-inner">
+    <a href="#" class="cat-link active">🏠 Tất cả</a>
+    <a href="#" class="cat-link">🍱 Hộp đựng thực phẩm</a>
+    <a href="#" class="cat-link">🧺 Rổ & Giỏ</a>
+    <a href="#" class="cat-link">🪣 Xô & Thau</a>
+    <a href="#" class="cat-link">🫙 Bình & Chai</a>
+    <a href="#" class="cat-link">🪑 Ghế & Bàn</a>
+    <a href="#" class="cat-link">🧹 Dụng cụ vệ sinh</a>
+    <a href="#" class="cat-link">🗄️ Kệ & Tủ</a>
+    <a href="#" class="cat-link">🍽️ Chén dĩa nhựa</a>
+    <a href="#" class="cat-link">⚡ Flash Sale</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">✨ Bộ sưu tập mới 2024</span>
+    <h1>Đồ Nhựa Gia Dụng<br>Chất Lượng Cao Cấp</h1>
+    <p>Hơn 2.000 sản phẩm nhựa gia dụng bền đẹp, an toàn cho gia đình. Thiết kế hiện đại, giá cả hợp lý.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">🛍️ Mua sắm ngay</a>
+      <a href="#" class="btn-outline">📦 Xem danh mục</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-number">2.000+</div>
+      <div class="stat-label">Sản phẩm đa dạng</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">50.000+</div>
+      <div class="stat-label">Khách hàng tin tưởng</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">4.8⭐</div>
+      <div class="stat-label">Đánh giá trung bình</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">15 năm</div>
+      <div class="stat-label">Kinh nghiệm hoạt động</div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 class="section-title">Danh mục <span>nổi bật</span></h2>
+      <a href="#" class="see-all">Xem tất cả →</a>
+    </div>
+    <div class="cat-grid">
+      <a href="#" class="cat-card">
+        <div class="cat-icon">🍱</div>
+        <h3>Hộp đựng thực phẩm</h3>
+        <p>248 sản phẩm</p>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-icon">🧺</div>
+        <h3>Rổ & Giỏ</h3>
+        <p>186 sản phẩm</p>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-icon">🪣</div>
+        <h3>Xô & Thau</h3>
+        <p>132 sản phẩm</p>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-icon">🫙</div>
+        <h3>Bình & Hũ</h3>
+        <p>95 sản phẩm</p>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-icon">🗄️</div>
+        <h3>Kệ & Tủ nhựa</h3>
+        <p>78 sản phẩm</p>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-icon">🧹</div>
+        <h3>Dụng cụ vệ sinh</h3>
+        <p>214 sản phẩm</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section section-alt" id="products">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 class="section-title">Sản phẩm <span>bán chạy</span></h2>
+      <a href="#" class="see-all">Xem tất cả →</a>
+    </div>
+    <div class="product-grid" id="product-grid">
+
+      <div class="product-card">
+        <span class="product-badge">-30%</span>
+        <div class="product-img">
+          🍱
+          <div class="product-wishlist" onclick="toggleWishlist(this)">🤍</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Lock&Lock</div>
+          <div class="product-name">Hộp nhựa đựng thực phẩm 3 ngăn cao cấp</div>
+          <div class="product-rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-count">(128)</span>
+          </div>
+          <div class="product-price">
+            <span class="price-now">85.000₫</span>
+            <span class="price-old">120.000₫</span>
+          </div>
+          <button class="btn-add" onclick="addToCart(this, 'Hộp nhựa 3 ngăn')">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            Thêm vào giỏ
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="product-badge new">Mới</span>
+        <div class="product-img">
+          🧺
+          <div class="product-wishlist" onclick="toggleWishlist(this)">🤍</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Việt Nhật</div>
+          <div class="product-name">Rổ nhựa đa năng có tay cầm size lớn</div>
+          <div class="product-rating">
+            <span class="stars">★★★★☆</span>
+            <span class="rating-count">(87)</span>
+          </div>
+          <div class="product-price">
+            <span class="price-now">45.000₫</span>
+          </div>
+          <button class="btn-add" onclick="addToCart(this, 'Rổ nhựa đa năng')">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            Thêm vào giỏ
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="product-badge hot">Hot</span>
+        <div class="product-img">
+          🪣
+          <div class="product-wishlist" onclick="toggleWishlist(this)">🤍</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Duy Tân</div>
+          <div class="product-name">Xô nhựa 15 lít chống va đập, có nắp</div>
+          <div class="product-rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-count">(203)</span>
+          </div>
+          <div class="product-price">
+            <span class="price-now">55.000₫</span>
+            <span class="price-old">72.000₫</span>
+          </div>
+          <button class="btn-add" onclick="addToCart(this, 'Xô nhựa 15L')">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            Thêm vào giỏ
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          🫙
+          <div class="product-wishlist" onclick="toggleWishlist(this)">🤍</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Tupperware</div>
+          <div class="product-name">Hũ nhựa đựng gia vị 500ml bộ 3 chiếc</div>
+          <div class="product-rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-count">(156)</span>
+          </div>
+          <div class="product-price">
+            <span class="price-now">95.000₫</span>
+            <span class="price-old">130.000₫</span>
+          </div>
+          <button class="btn-add" onclick="addToCart(this, 'Hũ đựng gia vị bộ 3')">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            Thêm vào giỏ
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="product-badge">-20%</span>
+        <div class="product-img">
+          🗄️
+          <div class="product-wishlist" onclick="toggleWishlist(this)">🤍</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Tùng Lâm</div>
+          <div class="product-name">Kệ nhựa 5 tầng đa năng cho phòng tắm</div>
+          <div class="product-rating">
+            <span class="stars">★★★★☆</span>
+            <span class="rating-count">(64)</span>
+          </div>
+          <div class="product-price">
+            <span class="price-now">280.000₫</span>
+            <span class="price-old">350.000₫</span>
+          </div>
+          <button class="btn-add" onclick="addToCart(this, 'Kệ nhựa 5 tầng')">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            Thêm vào giỏ
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="product-badge new">Mới</span>
+        <div class="product-img">
+          🍽️
+          <div class="product-wishlist" onclick="toggleWishlist(this)">🤍</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Inomata</div>
+          <div class="product-name">Bộ chén dĩa nhựa cao cấp 12 món Nhật Bản</div>
+          <div class="product-rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-count">(91)</span>
+          </div>
+          <div class="product-price">
+            <span class="price-now">165.000₫</span>
+          </div>
+          <button class="btn-add" onclick="addToCart(this, 'Bộ chén dĩa 12 món')">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            Thêm vào giỏ
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="product-badge">-25%</span>
+        <div class="product-img">
+          🧹
+          <div class="product-wishlist" onclick="toggleWishlist(this)">🤍</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Cleanmate</div>
+          <div class="product-name">Bộ xô chậu vệ sinh 4 món tiện lợi</div>
+          <div class="product-rating">
+            <span class="stars">★★★★☆</span>
+            <span class="rating-count">(48)</span>
+          </div>
+          <div class="product-price">
+            <span class="price-now">125.000₫</span>
+            <span class="price-old">168.000₫</span>
+          </div>
+          <button class="btn-add" onclick="addToCart(this, 'Bộ xô chậu vệ sinh')">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            Thêm vào giỏ
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          🪑
+          <div class="product-wishlist" onclick="toggleWishlist(this)">🤍</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Hòa Phát</div>
+          <div class="product-name">Ghế nhựa cao cấp chịu lực 150kg màu trắng</div>
+          <div class="product-rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-count">(312)</span>
+          </div>
+          <div class="product-price">
+            <span class="price-now">75.000₫</span>
+            <span class="price-old">95.000₫</span>
+          </div>
+          <button class="btn-add" onclick="addToCart(this, 'Ghế nhựa trắng')">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            Thêm vào giỏ
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section class="section">
+  <div class="section-inner">
+    <div class="promo-banner">
+      <div class="promo-text">
+        <h2>🎉 Flash Sale cuối tuần!</h2>
+        <p>Giảm đến 40% toàn bộ sản phẩm hộp đựng thực phẩm.<br>Ưu đãi có hạn, số lượng có hạn!</p>
+      </div>
+      <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+        <div class="promo-code">
+          <div class="code">SALE40</div>
+          <p>Nhập mã khi thanh toán</p>
+        </div>
+        <a href="#" class="btn-primary" style="background: #fff; color: var(--accent);">Mua ngay →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 class="section-title">Tại sao chọn <span>PlastiHome?</span></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-icon">🌿</div>
+        <h3>Nhựa an toàn BPA-Free</h3>
+        <p>100% sản phẩm sử dụng nhựa an toàn, không chứa BPA, đạt tiêu chuẩn FDA & EU.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🚚</div>
+        <h3>Giao hàng siêu nhanh</h3>
+        <p>Giao trong ngày tại TP.HCM, 2-3 ngày toàn quốc. Miễn phí từ 300.000₫.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">↩️</div>
+        <h3>Đổi trả trong 30 ngày</h3>
+        <p>Không hài lòng? Đổi trả dễ dàng trong 30 ngày, hoàn tiền 100% không hỏi.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">💎</div>
+        <h3>Chất lượng đảm bảo</h3>
+        <p>Cam kết hàng chính hãng từ các thương hiệu uy tín trong và ngoài nước.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 class="section-title">Khách hàng <span>nói gì?</span></h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-top">
+          <div class="reviewer-avatar" style="background:#E8F5EE; color:var(--primary);">NL</div>
+          <div>
+            <div class="reviewer-name">Nguyễn Lan Anh</div>
+            <div class="reviewer-loc">📍 TP. Hồ Chí Minh</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Mua hộp đựng thực phẩm Lock&Lock, chất lượng tuyệt vời, kín, không mùi. Giao hàng nhanh hơn dự kiến. Sẽ mua lại lần sau!</p>
+      </div>
+      <div class="review-card">
+        <div class="review-top">
+          <div class="reviewer-avatar" style="background:#FFF3D6; color:#B8860B;">TM</div>
+          <div>
+            <div class="reviewer-name">Trần Minh Khoa</div>
+            <div class="reviewer-loc">📍 Hà Nội</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Kệ nhựa 5 tầng lắp đặt dễ, chắc chắn, giá hợp lý. Shop tư vấn nhiệt tình, đóng gói cẩn thận. Rất hài lòng!</p>
+      </div>
+      <div class="review-card">
+        <div class="review-top">
+          <div class="reviewer-avatar" style="background:#FFF0F0; color:#C0392B;">PH</div>
+          <div>
+            <div class="reviewer-name">Phạm Hương Giang</div>
+            <div class="reviewer-loc">📍 Đà Nẵng</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">Ghế nhựa chịu lực tốt, màu đẹp, không bị phai. Mua cho quán cà phê, khách ngồi khen đẹp liên tục. Chỉ chưa có màu xanh lá!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <h2>📬 Đăng ký nhận ưu đãi</h2>
+  <p>Nhận ngay mã giảm 50.000₫ và cập nhật sản phẩm mới hàng tuần</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="Nhập email của bạn...">
+    <button>Đăng ký ngay</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text">PlastiHome</div>
+        <p>Chuyên cung cấp đồ nhựa gia dụng chất lượng cao với hơn 15 năm kinh nghiệm. Uy tín – Chất lượng – Giá tốt.</p>
+        <div style="margin-top:16px; display:flex; gap:10px;">
+          <a href="#" style="width:36px;height:36px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-size:16px;">f</a>
+          <a href="#" style="width:36px;height:36px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-size:16px;">z</a>
+          <a href="#" style="width:36px;height:36px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-size:16px;">t</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Danh mục</h4>
+        <ul>
+          <li><a href="#">Hộp đựng thực phẩm</a></li>
+          <li><a href="#">Rổ & Giỏ nhựa</a></li>
+          <li><a href="#">Xô & Thau</a></li>
+          <li><a href="#">Kệ & Tủ nhựa</a></li>
+          <li><a href="#">Ghế & Bàn nhựa</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hỗ trợ</h4>
+        <ul>
+          <li><a href="#">Chính sách đổi trả</a></li>
+          <li><a href="#">Hướng dẫn mua hàng</a></li>
+          <li><a href="#">Tra cứu đơn hàng</a></li>
+          <li><a href="#">Câu hỏi thường gặp</a></li>
+          <li><a href="#">Liên hệ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Liên hệ</h4>
+        <ul>
+          <li><a href="#">📞 1800 6868</a></li>
+          <li><a href="#">✉️ info@plastihome.vn</a></li>
+          <li><a href="#">📍 123 Lê Lợi, Q.1, TP.HCM</a></li>
+          <li><a href="#">🕐 8:00 - 22:00 hàng ngày</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 PlastiHome. Bảo lưu mọi quyền.</p>
+      <div class="payment-icons">
+        <span class="payment-icon">VNPAY</span>
+        <span class="payment-icon">MOMO</span>
+        <span class="payment-icon">VISA</span>
+        <span class="payment-icon">COD</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  let cartCount = 0;
+
+  function addToCart(btn, name) {
+    cartCount++;
+    document.getElementById('cart-count').textContent = cartCount;
+
+    const toast = document.getElementById('toast');
+    toast.textContent = '✅ Đã thêm "' + name + '" vào giỏ hàng!';
+    toast.classList.add('show');
+
+    setTimeout(() => toast.classList.remove('show'), 2800);
+
+    btn.textContent = '✓ Đã thêm';
+    btn.style.background = '#2E8A56';
+    setTimeout(() => {
+      btn.innerHTML = `<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Thêm vào giỏ`;
+      btn.style.background = '';
+    }, 1800);
+  }
+
+  function toggleWishlist(el) {
+    el.textContent = el.textContent === '🤍' ? '❤️' : '🤍';
+  }
+</script>
+</body>
+</html>
